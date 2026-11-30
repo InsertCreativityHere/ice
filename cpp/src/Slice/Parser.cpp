@@ -1489,11 +1489,11 @@ Slice::Container::lookupType(const string& identifier)
     }
 
     // Not a builtin type, try to look up a user-defined type.
-    return lookupTypeNoBuiltin(identifier, true);
+    return lookupTypeNoBuiltin(identifier);
 }
 
 TypePtr
-Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool emitErrors, bool ignoreUndefined)
+Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool ignoreUndefined)
 {
     // Remove whitespace.
     string sc = identifier;
@@ -1506,7 +1506,7 @@ Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool emitErrors,
     // Absolute scoped name?
     if (sc.size() >= 2 && sc[0] == ':')
     {
-        return unit()->lookupTypeNoBuiltin(sc.substr(2), emitErrors);
+        return unit()->lookupTypeNoBuiltin(sc.substr(2));
     }
 
     optional<TypePtr> resolvedType;
@@ -1557,7 +1557,7 @@ Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool emitErrors,
         ContainedPtr contained = dynamic_pointer_cast<Contained>(shared_from_this());
         if (contained)
         {
-            TypePtr parent = contained->container()->lookupTypeNoBuiltin(sc, emitErrors, typeError || ignoreUndefined);
+            TypePtr parent = contained->container()->lookupTypeNoBuiltin(sc, typeError || ignoreUndefined);
             if (parent)
             {
                 resolvedType = parent;
@@ -1572,7 +1572,7 @@ Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool emitErrors,
     }
 
     // Do not emit errors if there was a type error but a match was found in a higher scope.
-    if (emitErrors && (!typeError || !resolvedType.has_value()))
+    if (!typeError || !resolvedType.has_value())
     {
         for (const auto& error : errors)
         {
@@ -1584,7 +1584,7 @@ Slice::Container::lookupTypeNoBuiltin(const string& identifier, bool emitErrors,
 }
 
 ContainedList
-Slice::Container::lookupContained(const string& identifier, bool emitErrors)
+Slice::Container::lookupContained(const string& identifier)
 {
     // Remove whitespace.
     string sc = identifier;
@@ -1595,9 +1595,9 @@ Slice::Container::lookupContained(const string& identifier, bool emitErrors)
     }
 
     // Absolute scoped name?
-    if (sc.size() >= 2 && sc[0] == ':')
+    if (sc.size() >= 2 && sc[0] == ':' && sc[1] == ':')
     {
-        return unit()->lookupContained(sc.substr(2), emitErrors);
+        return unit()->lookupContained(sc.substr(2));
     }
 
     ContainedList matches = unit()->findContents(thisScope() + sc);
@@ -1610,91 +1610,51 @@ Slice::Container::lookupContained(const string& identifier, bool emitErrors)
         }
 
         results.push_back(p);
-
-        if (emitErrors && p->scoped() != (thisScope() + sc))
-        {
-            ostringstream os;
-            os << p->kindOf() << " name '" << identifier << "' is capitalized inconsistently with its previous name: '"
-               << p->scoped() << "'";
-            unit()->error(os.str());
-        }
     }
 
     if (results.empty())
     {
-        ContainedPtr contained = dynamic_pointer_cast<Contained>(shared_from_this());
-        if (!contained)
+        if (auto contained = dynamic_pointer_cast<Contained>(shared_from_this()))
         {
-            if (emitErrors)
-            {
-                ostringstream os;
-                os << "'" << sc << "' is not defined";
-                unit()->error(os.str());
-            }
-            return {};
-        }
-        return contained->container()->lookupContained(sc, emitErrors);
-    }
-    else
-    {
-        return results;
-    }
-}
-
-InterfaceDefPtr
-Slice::Container::lookupInterfaceDef(const string& identifier, bool emitErrors)
-{
-    TypePtr resolvedType = lookupType(identifier);
-    if (resolvedType)
-    {
-        if (auto interfaceDecl = dynamic_pointer_cast<InterfaceDecl>(resolvedType))
-        {
-            if (InterfaceDefPtr def = interfaceDecl->definition())
-            {
-                return def;
-            }
-            else if (emitErrors)
-            {
-                unit()->error("'" + identifier + "' has been declared but not defined");
-            }
-        }
-        else if (emitErrors)
-        {
-            unit()->error("'" + identifier + "' is not an interface");
+            return contained->container()->lookupContained(sc);
         }
     }
-
-    // If we failed to find a valid interface with the specified name.
-    return nullptr;
+    return results;
 }
 
 ExceptionPtr
 Slice::Container::lookupException(const string& identifier, bool emitErrors)
 {
-    ContainedList contained = lookupContained(identifier, emitErrors);
+    ContainedList contained = lookupContained(identifier);
     if (contained.empty())
     {
+        if (emitErrors)
+        {
+            unit()->error("'" + identifier + "' is not defined");
+        }
         return nullptr;
     }
+    assert(contained.size() == 1);
+    ContainedPtr candidate = contained.front();
 
-    ExceptionList exceptions;
-    for (const auto& p : contained)
+    string scoped_name = candidate->scoped();
+    if scoped_name.compare(scoped_name.size() - identifier.size(), identifier.size(), identifier) != 0)
     {
-        ExceptionPtr ex = dynamic_pointer_cast<Exception>(p);
-        if (!ex)
-        {
-            if (emitErrors)
-            {
-                ostringstream os;
-                os << "'" << identifier << "' is not an exception";
-                unit()->error(os.str());
-            }
-            return nullptr;
-        }
-        exceptions.push_back(ex);
+        ostringstream os;
+        os << p->kindOf() << " name '" << identifier << "' is capitalized inconsistently with its previous name: '"
+            << scoped_name << "'";
+        unit()->error(os.str());
     }
-    assert(exceptions.size() == 1);
-    return exceptions.front();
+
+    if (auto ex = dynamic_pointer_cast<Exception>(candidate))
+    {
+        return ex;
+    }
+    else if (emitErrors)
+    {
+        unit()->error("'" + identifier + "' is not an exception");
+    }
+    return nullptr;
 }
 
 ModuleList
@@ -1773,7 +1733,7 @@ Slice::Container::enumerators(const string& identifier) const
             EnumList enums = container->enums();
             for (const auto& p : enums)
             {
-                ContainedList cl = p->lookupContained(identifier, false);
+                ContainedList cl = p->lookupContained(identifier);
                 if (!cl.empty())
                 {
                     result.push_back(dynamic_pointer_cast<Enumerator>(cl.front()));
@@ -1789,7 +1749,7 @@ Slice::Container::enumerators(const string& identifier) const
         // Find the referenced scope
         ContainerPtr container = const_pointer_cast<Container>(shared_from_this());
         string scope = identifier.substr(0, identifier.rfind("::"));
-        ContainedList cl = container->lookupContained(scope, false);
+        ContainedList cl = container->lookupContained(scope);
         if (!cl.empty())
         {
             container = dynamic_pointer_cast<Container>(cl.front());
@@ -1799,7 +1759,7 @@ Slice::Container::enumerators(const string& identifier) const
                 string name = identifier.substr(lastColon + 1);
                 for (const auto& p : enums)
                 {
-                    ContainedList cl2 = p->lookupContained(name, false);
+                    ContainedList cl2 = p->lookupContained(name);
                     if (!cl2.empty())
                     {
                         result.push_back(dynamic_pointer_cast<Enumerator>(cl2.front()));
@@ -1859,7 +1819,7 @@ Slice::Container::checkHasChangedMeaning(const string& name, ContainedPtr namedT
     // If we don't have a type, the thing that is introduced is the contained for the first component.
     if (namedThing == nullptr)
     {
-        ContainedList cl = lookupContained(firstComponent, false);
+        ContainedList cl = lookupContained(firstComponent);
         if (cl.empty())
         {
             return; // Ignore types whose creation failed previously.
@@ -2153,7 +2113,7 @@ Slice::Container::validateConstant(
                         valueString.substr(0, lastColon + 1) + e->name() + "::" + valueString.substr(lastColon + 1);
                 }
 
-                ContainedList clist = e->lookupContained(newVal, false);
+                ContainedList clist = e->lookupContained(newVal);
                 if (clist.empty())
                 {
                     ostringstream os;

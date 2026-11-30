@@ -262,7 +262,7 @@ namespace
             // If the link has a '#' anywhere else, convert it to '::' so we can look it up.
             linkText.replace(separatorPos, 1, "::");
         }
-        ContainedList results = linkSourceScope->lookupContained(linkText, false);
+        ContainedList results = linkSourceScope->lookupContained(linkText);
         return (results.empty() ? nullptr : results.front());
     }
 
