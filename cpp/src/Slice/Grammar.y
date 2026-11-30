@@ -1403,7 +1403,7 @@ integer_constant
 {
     auto scoped = dynamic_pointer_cast<StringTok>($1);
     ContainerPtr cont = currentUnit->currentContainer();
-    ContainedList cl = cont->lookupContained(scoped->v, false);
+    ContainedList cl = cont->lookupContained(scoped->v);
 
     if (cl.empty())
     {
@@ -1545,7 +1545,7 @@ const_initializer
 {
     auto scoped = dynamic_pointer_cast<StringTok>($1);
     ConstDefTokPtr def;
-    ContainedList cl = currentUnit->currentContainer()->lookupContained(scoped->v, false);
+    ContainedList cl = currentUnit->currentContainer()->lookupContained(scoped->v);
     if (cl.empty())
     {
         // Could be an enumerator
@@ -1721,13 +1721,16 @@ namespace
 
     InterfaceDefPtr lookupInterfaceByName(const string& name)
     {
-        ContainerPtr cont = currentUnit->currentContainer();
-        InterfaceDefPtr interfaceDef = cont->lookupInterfaceDef(name, true);
-        if (interfaceDef)
+        TypePtr resolvedType = lookupTypeByName(name, true);
+        if (auto interfaceDecl = dynamic_pointer_cast<InterfaceDecl>(resolvedType))
         {
-            cont->checkHasChangedMeaning(name);
+            if (InterfaceDefPtr def = interfaceDecl->definition())
+            {
+                return def;
+            }
+            unit()->error("'" + name + "' has been declared but not defined");
         }
-        return interfaceDef;
+        return nullptr;
     }
 
     bool checkIntegerBounds(const IntegerTokPtr& token, string_view kindString)

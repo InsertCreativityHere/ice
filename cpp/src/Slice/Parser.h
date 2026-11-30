@@ -481,10 +481,8 @@ namespace Slice
             const SyntaxTreeBasePtr& valueType,
             const std::string& value);
         [[nodiscard]] TypePtr lookupType(const std::string& identifier);
-        [[nodiscard]] TypePtr
-        lookupTypeNoBuiltin(const std::string& identifier, bool emitErrors, bool ignoreUndefined = false);
-        [[nodiscard]] ContainedList lookupContained(const std::string& identifier, bool emitErrors);
-        [[nodiscard]] InterfaceDefPtr lookupInterfaceDef(const std::string& identifier, bool emitErrors);
+        [[nodiscard]] TypePtr lookupTypeNoBuiltin(const std::string& identifier, bool ignoreUndefined = false);
+        [[nodiscard]] ContainedList lookupContained(const std::string& identifier);
         [[nodiscard]] ExceptionPtr lookupException(const std::string& identifier, bool emitErrors);
         [[nodiscard]] ModuleList modules() const;
         [[nodiscard]] InterfaceList interfaces() const;
