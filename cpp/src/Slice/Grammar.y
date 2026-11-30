@@ -1728,7 +1728,7 @@ namespace
             {
                 return def;
             }
-            unit()->error("'" + name + "' has been declared but not defined");
+            currentUnit->error("'" + name + "' has been declared but not defined");
         }
         return nullptr;
     }

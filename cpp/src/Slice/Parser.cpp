@@ -1650,7 +1650,7 @@ Slice::Container::lookupException(const string& identifier, bool emitErrors)
     ExceptionList exceptions;
     for (const auto& p : contained)
     {
-        if (emitErrors && p->scoped() != (thisScope() + sc))
+        if (emitErrors && p->identifier() != sc)
         {
             ostringstream os;
             os << p->kindOf() << " name '" << sc << "' is capitalized inconsistently with its previous name: '"
