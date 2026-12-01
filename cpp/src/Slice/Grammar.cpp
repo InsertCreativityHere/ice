@@ -2452,8 +2452,8 @@ yyreduce:
     }
 
     auto classId = make_shared<ClassIdTok>();
-    classId->v = dynamic_pointer_cast<StringTok>(yyvsp[-2])->v;
-    classId->span = (yylsp[-2]);
+    classId->v = dynamic_pointer_cast<StringTok>(yyvsp[-3])->v;
+    classId->span = (yylsp[-3]);
     classId->t = id;
     yyval = classId;
 }

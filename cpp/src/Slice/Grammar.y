@@ -651,8 +651,8 @@ class_id
     }
 
     auto classId = make_shared<ClassIdTok>();
-    classId->v = dynamic_pointer_cast<StringTok>($2)->v;
-    classId->span = @2;
+    classId->v = dynamic_pointer_cast<StringTok>($1)->v;
+    classId->span = @1;
     classId->t = id;
     $$ = classId;
 }
