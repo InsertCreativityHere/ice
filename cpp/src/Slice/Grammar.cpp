@@ -334,8 +334,7 @@ enum yysymbol_kind_t
   YYSYMBOL_const_def = 116,                /* const_def  */
   YYSYMBOL_unscoped_definition_name = 117, /* unscoped_definition_name  */
   YYSYMBOL_definition_name = 118,          /* definition_name  */
-  YYSYMBOL_definition_name_open = 119,     /* definition_name_open  */
-  YYSYMBOL_keyword = 120                   /* keyword  */
+  YYSYMBOL_keyword = 119                   /* keyword  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -350,7 +349,7 @@ typedef enum yysymbol_kind_t yysymbol_kind_t;
 int slice_lex(YYSTYPE* lvalp, YYLTYPE* llocp);
 
 
-#line 354 "src/Slice/Grammar.cpp"
+#line 353 "src/Slice/Grammar.cpp"
 
 #ifdef short
 # undef short
@@ -676,16 +675,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   497
+#define YYLAST   496
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  52
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  69
+#define YYNNTS  68
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  178
+#define YYNRULES  177
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  269
+#define YYNSTATES  268
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   295
@@ -753,9 +752,9 @@ static const yytype_int16 yyrline[] =
     1413,  1414,  1415,  1416,  1417,  1418,  1419,  1420,  1421,  1426,
     1430,  1435,  1440,  1450,  1454,  1541,  1547,  1555,  1565,  1580,
     1589,  1598,  1633,  1640,  1647,  1659,  1679,  1684,  1692,  1704,
-    1705,  1717,  1726,  1727,  1728,  1729,  1730,  1731,  1732,  1733,
-    1734,  1735,  1736,  1737,  1738,  1739,  1740,  1741,  1742,  1743,
-    1744,  1745,  1746,  1747,  1748,  1749,  1750,  1751,  1752
+    1705,  1717,  1718,  1719,  1720,  1721,  1722,  1723,  1724,  1725,
+    1726,  1727,  1728,  1729,  1730,  1731,  1732,  1733,  1734,  1735,
+    1736,  1737,  1738,  1739,  1740,  1741,  1742,  1743
 };
 #endif
 
@@ -798,13 +797,13 @@ yysymbol_name (yysymbol_kind_t yysymbol)
   "parameters", "parameter_list", "throws", "scoped_name", "builtin",
   "type", "integer_constant", "string_literal", "metadata_list",
   "const_initializer", "const_def", "unscoped_definition_name",
-  "definition_name", "definition_name_open", "keyword", YY_NULLPTR
+  "definition_name", "keyword", YY_NULLPTR
   };
   return yy_sname[yysymbol];
 }
 #endif
 
-#define YYPACT_NINF (-215)
+#define YYPACT_NINF (-188)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -818,33 +817,33 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-    -215,    14,    19,  -215,    25,    30,  -215,  -215,   210,    -1,
-      35,   -14,  -215,  -215,   -16,    41,  -215,    26,    60,   245,
-     341,   372,   277,   277,    56,    58,   277,    -1,  -215,    78,
-      84,    78,   109,    78,   114,     3,   116,    78,    36,   119,
-      78,   120,   121,    78,   123,  -215,  -215,  -215,  -215,   -14,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,
-      53,    81,    -1,    -1,  -215,   463,  -215,  -215,  -215,  -215,
-    -215,  -215,   118,  -215,  -215,  -215,   105,  -215,  -215,    43,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,   127,   130,
-    -215,   105,   142,   463,   463,   143,  -215,  -215,  -215,  -215,
-    -215,  -215,  -215,  -215,   135,  -215,  -215,  -215,   136,  -215,
-     277,  -215,  -215,   145,   161,  -215,  -215,  -215,   117,  -215,
-     164,  -215,  -215,   165,  -215,   113,   152,   173,    75,  -215,
-    -215,   175,  -215,   113,   105,    69,    38,    74,   113,   167,
-     443,   169,   277,    -1,   403,   183,   179,   166,   185,  -215,
-     188,   203,   189,  -215,  -215,   190,   113,   187,  -215,   463,
-     192,   194,   277,  -215,  -215,   463,   195,  -215,  -215,  -215,
-     102,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,    69,
-    -215,   423,    24,   196,  -215,  -215,  -215,    82,  -215,   166,
-     113,  -215,   186,   118,   403,  -215,  -215,   463,   277,  -215,
-     198,   160,   160,  -215,  -215,   199,   193,    69,  -215,   201,
-    -215,  -215,   277,  -215,  -215,  -215,   231,  -215,  -215,  -215,
-    -215,  -215,   160,  -215,  -215,  -215,  -215,   263,   263,  -215,
-     309,  -215,  -215,   229,  -215,  -215,  -215,   309,  -215
+    -188,    14,    19,  -188,    25,    30,  -188,  -188,   210,   -12,
+      43,   -14,  -188,  -188,    28,    34,  -188,   -21,    70,   244,
+     340,   371,   276,   276,    61,    78,   276,   -12,  -188,    77,
+      96,    77,    97,    77,   119,     3,   102,    77,    36,   103,
+      77,   110,   111,    77,   120,  -188,  -188,  -188,  -188,   -14,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,
+      53,   122,   -12,   -12,  -188,   462,  -188,  -188,  -188,  -188,
+    -188,  -188,   124,  -188,  -188,  -188,     0,  -188,  -188,   116,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,   123,   128,
+    -188,     0,   130,   462,   462,   142,  -188,  -188,  -188,  -188,
+    -188,  -188,  -188,  -188,   134,  -188,  -188,  -188,   135,  -188,
+     276,  -188,  -188,   145,   161,  -188,  -188,  -188,   139,  -188,
+     164,  -188,  -188,   165,  -188,   113,   152,   173,    -5,  -188,
+    -188,   175,  -188,   113,     0,    69,    38,    80,   113,   167,
+     442,   169,   276,   -12,   402,   183,   179,   166,   185,  -188,
+     188,   203,   189,  -188,  -188,   190,   113,   187,  -188,   462,
+     193,   194,   276,  -188,  -188,   462,   195,  -188,  -188,  -188,
+      31,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,    69,
+    -188,   422,    24,   196,  -188,  -188,  -188,   -13,  -188,   166,
+     113,  -188,   186,   124,   402,  -188,  -188,   462,   276,  -188,
+     198,   160,   160,  -188,  -188,   200,   226,    69,  -188,   230,
+    -188,  -188,   276,  -188,  -188,  -188,   197,  -188,  -188,  -188,
+    -188,   160,  -188,  -188,  -188,  -188,   263,   263,  -188,   308,
+    -188,  -188,   258,  -188,  -188,  -188,   308,  -188
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -857,9 +856,9 @@ static const yytype_uint8 yydefact[] =
        0,     0,   148,   148,     0,     0,   148,    12,    16,     4,
        0,     4,     0,     4,    53,    58,     0,     4,    79,     0,
        4,     0,     0,     4,     0,    14,     9,   135,     8,     0,
-       6,     5,    31,   152,   153,   154,   155,   156,   157,   158,
-     159,   160,   161,   162,   163,   164,   165,   166,   167,   168,
-     169,   170,   171,   172,   173,   174,   175,   176,   177,   178,
+       6,     5,    31,   151,   152,   153,   154,   155,   156,   157,
+     158,   159,   160,   161,   162,   163,   164,   165,   166,   167,
+     168,   169,   170,   171,   172,   173,   174,   175,   176,   177,
      146,    34,    32,   147,    50,    51,    77,    78,   150,   149,
       36,    47,    12,    12,    98,     0,     3,    18,    23,    24,
       25,    26,     0,    59,    60,    55,     0,    19,    20,     0,
@@ -876,21 +875,21 @@ static const yytype_uint8 yydefact[] =
       70,     0,     0,    90,    81,    38,    62,     0,    45,     0,
        0,    41,     0,     0,     0,    89,    69,     0,   148,    68,
        0,     0,     0,   108,   113,     0,   111,     0,    43,     0,
-      66,    61,   148,   106,   103,    67,     0,    72,    75,   109,
-     110,    73,     0,    88,    42,    97,   151,   116,   116,   114,
-       0,    76,    74,   115,    93,    94,    95,     0,    92
+      66,    61,   148,   106,   103,    67,     0,    75,   109,   110,
+      73,     0,    88,    42,    97,    72,   116,   116,   114,     0,
+      76,    74,   115,    93,    94,    95,     0,    92
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
-    -215,  -215,   -10,  -215,    -7,     1,  -215,    -8,  -215,  -215,
-    -215,  -215,  -215,  -215,  -215,  -215,   150,    96,   138,  -215,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,   -28,  -157,
-    -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,  -215,
-    -215,  -215,  -215,  -187,  -215,    42,  -215,  -215,  -215,  -215,
-    -215,  -215,   147,  -214,  -215,  -215,    83,   -97,  -215,   -87,
-    -117,     2,   335,   153,  -215,   354,   -19,  -215,   -20
+    -188,  -188,    76,  -188,    -7,     1,  -188,   -51,  -188,  -188,
+    -188,  -188,  -188,  -188,  -188,  -188,   118,   127,   138,  -188,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,   -28,  -157,
+    -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,  -188,
+    -188,  -188,  -188,  -187,  -188,    73,  -188,  -188,  -188,  -188,
+    -188,  -188,   146,  -126,  -188,  -188,    83,   -97,  -188,   -87,
+    -146,     2,   366,   153,  -188,   382,   -19,   -20
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -899,10 +898,10 @@ static const yytype_int16 yydefgoto[] =
        0,     1,    97,     6,     7,   170,     9,     2,    28,    29,
      119,   118,    30,    31,   153,   120,   188,   189,   233,    32,
       33,   122,    34,    35,    36,    37,   144,   105,   106,   171,
-     191,   228,   211,   212,   213,   258,   257,    38,    39,    40,
-     150,   148,   110,   182,   263,   264,    41,    42,    43,   125,
-     175,   176,   197,   234,   235,   236,   261,   138,   139,   192,
-     143,    13,    14,   207,    44,    89,    90,   247,    83
+     191,   228,   211,   212,   213,   257,   256,    38,    39,    40,
+     150,   148,   110,   182,   262,   263,    41,    42,    43,   125,
+     175,   176,   197,   234,   235,   236,   260,   138,   139,   192,
+     143,    13,    14,   207,    44,    89,    90,    83
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -911,109 +910,109 @@ static const yytype_int16 yydefgoto[] =
 static const yytype_int16 yytable[] =
 {
       85,    87,    45,     8,    91,   142,   178,    94,   140,   145,
-     109,   185,   149,    47,     3,   103,    11,   249,   250,    -2,
-      48,    99,   225,   101,   154,   230,    10,   108,    95,   216,
-     112,    15,    49,   115,     4,   231,   156,   157,   259,   126,
+     109,   185,   149,    47,     3,   103,    11,    51,   141,    -2,
+     136,   137,   225,     4,   154,   230,    10,    49,    95,   216,
+       4,    15,   238,   136,   137,   231,   156,   157,  -102,   126,
      127,   128,   129,   130,   131,   132,   133,   134,   103,   104,
-     253,   117,   187,   135,     4,    11,     5,   136,   137,     4,
-      11,    12,   121,   241,    51,   103,   146,   179,    16,  -112,
-     180,    46,   147,     4,    49,     5,   136,   137,   -87,    50,
+     252,   117,   187,   135,     4,    11,     5,   136,   137,     4,
+      11,    12,   121,   241,    48,   103,     4,   179,    16,  -112,
+     180,   239,    50,     4,  -101,     5,    49,   243,   -87,    46,
      206,   183,   104,   -12,   -12,   -12,   -12,   -12,   -12,   -12,
      -12,   -12,   -12,   123,   124,   -40,   -12,   -12,   -12,   104,
-     239,    52,   -12,   -12,     4,    92,   243,    93,   222,     4,
-       4,     5,   -91,   141,   169,   136,   137,   184,  -102,    96,
-     142,   161,   206,   -48,   229,    98,   142,   238,   -12,   -12,
-     -12,   -12,   -12,   -12,   -12,   -12,   -12,     4,   136,   137,
-     245,   -12,   -12,   166,   167,  -101,   -12,   -12,     4,   141,
-     100,   136,   137,   194,   198,   -54,   -64,   107,   102,   174,
-     111,   113,   114,   265,   116,   164,   181,     8,     8,   151,
-     265,   231,   152,   221,   195,   126,   127,   128,   129,   130,
-     131,   132,   133,   134,   155,   158,   159,   160,   187,   135,
+     166,   167,   -12,   -12,     4,   248,   249,    99,   222,   101,
+      92,    52,   -91,   108,   169,     4,   112,     5,    96,   115,
+     142,   161,   206,   184,   229,   258,   142,    93,   -12,   -12,
+     -12,   -12,   -12,   -12,   -12,   -12,   -12,    98,   100,   146,
+     245,   -12,   -12,   107,   111,   147,   -12,   -12,     4,   136,
+     137,   113,   114,   194,   198,   141,   -64,   136,   137,   174,
+     -54,   116,   264,   102,   -48,   151,   181,     8,     8,   264,
+     152,   231,   155,   221,   195,   126,   127,   128,   129,   130,
+     131,   132,   133,   134,   158,   159,   160,   164,   187,   135,
      162,   201,   202,   136,   137,     4,   203,   204,   205,   136,
      137,   224,   172,   163,   198,   232,   165,   168,   186,   246,
      181,    18,   193,    19,    20,    21,    22,    23,    24,    25,
-      26,   173,   177,   255,   232,   232,   199,   200,   208,   209,
-     210,   217,   214,   215,    27,   220,   242,   237,   181,   219,
-     266,   252,   223,   248,   251,   232,   254,   266,    53,    54,
-      55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
-      65,    66,    67,    68,    69,    70,    71,    72,    73,    74,
-      75,    76,    77,    78,    79,   256,   260,   267,    80,    81,
-      53,    54,    55,    56,    57,    58,    59,    60,    61,    62,
-      63,    64,    65,    66,    67,    68,    69,    70,    71,    72,
-      73,    74,    75,    76,    77,    78,    79,   227,   190,   268,
-      80,    88,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    63,    64,    65,    66,    67,    68,    69,    70,
-      71,    72,    73,    74,    75,    76,    77,    78,    79,   218,
-      17,   262,   136,   137,    53,    54,    55,    56,    57,    58,
+      26,   173,   177,   254,   232,   232,   199,   200,   208,   209,
+     210,   217,   214,   215,    27,   220,   242,   237,   181,   265,
+     219,   255,   223,   247,   232,   250,   265,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
+      66,    67,    68,    69,    70,    71,    72,    73,    74,    75,
+      76,    77,    78,    79,   251,   253,   259,    80,    81,    53,
+      54,    55,    56,    57,    58,    59,    60,    61,    62,    63,
+      64,    65,    66,    67,    68,    69,    70,    71,    72,    73,
+      74,    75,    76,    77,    78,    79,   266,   218,   190,    80,
+      88,    53,    54,    55,    56,    57,    58,    59,    60,    61,
+      62,    63,    64,    65,    66,    67,    68,    69,    70,    71,
+      72,    73,    74,    75,    76,    77,    78,    79,   227,   267,
+     261,   136,   137,    53,    54,    55,    56,    57,    58,    59,
+      60,    61,    62,    63,    64,    65,    66,    67,    68,    69,
+      70,    71,    72,    73,    74,    75,    76,    77,    78,    79,
+     244,    17,   240,    84,    53,    54,    55,    56,    57,    58,
       59,    60,    61,    62,    63,    64,    65,    66,    67,    68,
       69,    70,    71,    72,    73,    74,    75,    76,    77,    78,
-      79,   244,   240,    82,    84,    53,    54,    55,    56,    57,
+      79,    82,     0,     0,    86,    53,    54,    55,    56,    57,
       58,    59,    60,    61,    62,    63,    64,    65,    66,    67,
       68,    69,    70,    71,    72,    73,    74,    75,    76,    77,
-      78,    79,     0,     0,     0,    86,    53,    54,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    68,    69,    70,    71,    72,    73,    74,    75,    76,
-      77,    78,    79,     0,     0,     0,   196,   226,   126,   127,
-     128,   129,   130,   131,   132,   133,   134,     0,     0,     0,
-       0,   187,   135,     0,     0,     0,   136,   137,   126,   127,
-     128,   129,   130,   131,   132,   133,   134,     0,     0,     0,
-       0,   187,   135,     0,     0,     0,   136,   137,   126,   127,
-     128,   129,   130,   131,   132,   133,   134,     0,     0,     0,
-       0,     0,   135,     0,     0,     0,   136,   137
+      78,    79,     0,     0,     0,   196,   226,   126,   127,   128,
+     129,   130,   131,   132,   133,   134,     0,     0,     0,     0,
+     187,   135,     0,     0,     0,   136,   137,   126,   127,   128,
+     129,   130,   131,   132,   133,   134,     0,     0,     0,     0,
+     187,   135,     0,     0,     0,   136,   137,   126,   127,   128,
+     129,   130,   131,   132,   133,   134,     0,     0,     0,     0,
+       0,   135,     0,     0,     0,   136,   137
 };
 
 static const yytype_int16 yycheck[] =
 {
       20,    21,     9,     2,    23,   102,   163,    26,    95,   106,
-      38,   168,   109,    11,     0,    12,    30,   231,   232,     0,
-      36,    31,   209,    33,   121,     1,     1,    37,    27,   186,
-      40,     1,    48,    43,    35,    11,   123,   124,   252,    15,
+      38,   168,   109,    11,     0,    12,    30,    38,    31,     0,
+      33,    34,   209,    35,   121,     1,     1,    48,    27,   186,
+      35,     1,    45,    33,    34,    11,   123,   124,    43,    15,
       16,    17,    18,    19,    20,    21,    22,    23,    12,    46,
      237,    49,    28,    29,    35,    30,    37,    33,    34,    35,
-      30,    36,    90,   220,    38,    12,    23,   164,    38,    45,
-       1,    36,    29,    35,    48,    37,    33,    34,    42,    38,
+      30,    36,    90,   220,    36,    12,    35,   164,    38,    45,
+       1,   217,    38,    35,    43,    37,    48,   223,    42,    36,
      177,    43,    46,    14,    15,    16,    17,    18,    19,    20,
       21,    22,    23,    92,    93,    42,    27,    28,    29,    46,
-     217,    41,    33,    34,    35,    49,   223,    49,   195,    35,
-      35,    37,    43,    31,     1,    33,    34,    43,    43,    41,
-     217,   140,   219,    42,   211,    41,   223,    45,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    35,    33,    34,
-     227,    28,    29,   151,   152,    43,    33,    34,    35,    31,
-      41,    33,    34,   172,   174,    41,    43,    41,    44,   158,
-      41,    41,    41,   260,    41,    48,   165,   166,   167,    42,
-     267,    11,    42,   192,   173,    15,    16,    17,    18,    19,
-      20,    21,    22,    23,    42,    42,    51,    51,    28,    29,
+     151,   152,    33,    34,    35,   231,   232,    31,   195,    33,
+      49,    41,    43,    37,     1,    35,    40,    37,    41,    43,
+     217,   140,   219,    43,   211,   251,   223,    49,    15,    16,
+      17,    18,    19,    20,    21,    22,    23,    41,    41,    23,
+     227,    28,    29,    41,    41,    29,    33,    34,    35,    33,
+      34,    41,    41,   172,   174,    31,    43,    33,    34,   158,
+      41,    41,   259,    44,    42,    42,   165,   166,   167,   266,
+      42,    11,    42,   192,   173,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    42,    51,    51,    48,    28,    29,
       45,    25,    26,    33,    34,    35,    30,    31,    32,    33,
       34,   200,    50,    42,   224,   212,    42,    42,    41,   228,
      209,     1,    43,     3,     4,     5,     6,     7,     8,     9,
       10,    48,    47,   242,   231,   232,    43,    48,    43,    41,
-      27,    44,    43,    43,    24,    41,    50,    41,   237,    47,
-     260,    48,    47,    45,    45,   252,    45,   267,     3,     4,
-       5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
-      15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
-      25,    26,    27,    28,    29,    44,    13,    48,    33,    34,
-       3,     4,     5,     6,     7,     8,     9,    10,    11,    12,
-      13,    14,    15,    16,    17,    18,    19,    20,    21,    22,
-      23,    24,    25,    26,    27,    28,    29,   211,   170,   267,
-      33,    34,     3,     4,     5,     6,     7,     8,     9,    10,
-      11,    12,    13,    14,    15,    16,    17,    18,    19,    20,
-      21,    22,    23,    24,    25,    26,    27,    28,    29,   189,
-       5,   258,    33,    34,     3,     4,     5,     6,     7,     8,
+      27,    44,    43,    43,    24,    41,    50,    41,   237,   259,
+      47,    44,    47,    45,   251,    45,   266,     3,     4,     5,
+       6,     7,     8,     9,    10,    11,    12,    13,    14,    15,
+      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
+      26,    27,    28,    29,    48,    45,    13,    33,    34,     3,
+       4,     5,     6,     7,     8,     9,    10,    11,    12,    13,
+      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    26,    27,    28,    29,    48,   189,   170,    33,
+      34,     3,     4,     5,     6,     7,     8,     9,    10,    11,
+      12,    13,    14,    15,    16,    17,    18,    19,    20,    21,
+      22,    23,    24,    25,    26,    27,    28,    29,   211,   266,
+     257,    33,    34,     3,     4,     5,     6,     7,     8,     9,
+      10,    11,    12,    13,    14,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    24,    25,    26,    27,    28,    29,
+     224,     5,   219,    33,     3,     4,     5,     6,     7,     8,
        9,    10,    11,    12,    13,    14,    15,    16,    17,    18,
       19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
-      29,   224,   219,    19,    33,     3,     4,     5,     6,     7,
+      29,    19,    -1,    -1,    33,     3,     4,     5,     6,     7,
        8,     9,    10,    11,    12,    13,    14,    15,    16,    17,
       18,    19,    20,    21,    22,    23,    24,    25,    26,    27,
-      28,    29,    -1,    -1,    -1,    33,     3,     4,     5,     6,
-       7,     8,     9,    10,    11,    12,    13,    14,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    24,    25,    26,
-      27,    28,    29,    -1,    -1,    -1,    33,    14,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    -1,    -1,    -1,
-      -1,    28,    29,    -1,    -1,    -1,    33,    34,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    -1,    -1,    -1,
-      -1,    28,    29,    -1,    -1,    -1,    33,    34,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    -1,    -1,    -1,
-      -1,    -1,    29,    -1,    -1,    -1,    33,    34
+      28,    29,    -1,    -1,    -1,    33,    14,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    -1,    -1,    -1,    -1,
+      28,    29,    -1,    -1,    -1,    33,    34,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    -1,    -1,    -1,    -1,
+      28,    29,    -1,    -1,    -1,    33,    34,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    -1,    -1,    -1,    -1,
+      -1,    29,    -1,    -1,    -1,    33,    34
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -1028,7 +1027,7 @@ static const yytype_int8 yystos[] =
       38,    38,    41,     3,     4,     5,     6,     7,     8,     9,
       10,    11,    12,    13,    14,    15,    16,    17,    18,    19,
       20,    21,    22,    23,    24,    25,    26,    27,    28,    29,
-      33,    34,   117,   120,    33,   120,    33,   120,    34,   117,
+      33,    34,   117,   119,    33,   119,    33,   119,    34,   117,
      118,   118,    49,    49,   118,    57,    41,    54,    41,    54,
       41,    54,    44,    12,    46,    79,    80,    41,    54,    80,
       94,    41,    54,    41,    41,    54,    41,   113,    63,    62,
@@ -1039,14 +1038,14 @@ static const yytype_int8 yystos[] =
       51,   118,    45,    42,    48,    42,    59,    59,    42,     1,
       57,    81,    50,    48,    57,   102,   103,    47,    81,   109,
        1,    57,    95,    43,    43,    81,    41,    28,    68,    69,
-      70,    82,   111,    43,   118,    57,    33,   104,   120,    43,
+      70,    82,   111,    43,   118,    57,    33,   104,   119,    43,
       48,    25,    26,    30,    31,    32,   109,   115,    43,    41,
       27,    84,    85,    86,    43,    43,    81,    44,    68,    47,
       41,   118,   111,    47,    57,    95,    14,    69,    83,   111,
        1,    11,    56,    70,   105,   106,   107,    41,    45,   112,
-     115,    81,    50,   112,   104,   111,   118,   119,    45,   105,
-     105,    45,    48,    95,    45,   118,    44,    88,    87,   105,
-      13,   108,   108,    96,    97,   109,   120,    48,    97
+     115,    81,    50,   112,   104,   111,   118,    45,   105,   105,
+      45,    48,    95,    45,   118,    44,    88,    87,   105,    13,
+     108,   108,    96,    97,   109,   119,    48,    97
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
@@ -1067,9 +1066,9 @@ static const yytype_int8 yyr1[] =
      110,   110,   110,   110,   110,   110,   110,   110,   110,   111,
      111,   111,   111,   112,   112,   113,   113,   114,   114,   115,
      115,   115,   115,   115,   115,   116,   117,   117,   117,   118,
-     118,   119,   120,   120,   120,   120,   120,   120,   120,   120,
-     120,   120,   120,   120,   120,   120,   120,   120,   120,   120,
-     120,   120,   120,   120,   120,   120,   120,   120,   120
+     118,   119,   119,   119,   119,   119,   119,   119,   119,   119,
+     119,   119,   119,   119,   119,   119,   119,   119,   119,   119,
+     119,   119,   119,   119,   119,   119,   119,   119
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -1082,7 +1081,7 @@ static const yytype_int8 yyr2[] =
        0,     2,     4,     3,     1,     2,     1,     2,     0,     6,
        2,     2,     4,     1,     1,     0,     6,     2,     0,     1,
        1,     4,     3,     2,     0,     1,     3,     2,     1,     1,
-       1,     0,     3,     0,     5,     0,     5,     2,     2,     1,
+       1,     0,     4,     0,     5,     0,     5,     2,     2,     1,
        0,     6,     3,     1,     1,     1,     2,     0,     4,     3,
        2,     0,     3,     1,     1,     1,     6,     9,     0,     6,
        1,     2,     0,     4,     2,     1,     3,     1,     1,     2,
@@ -1090,9 +1089,9 @@ static const yytype_int8 yyr2[] =
        1,     1,     1,     1,     1,     1,     1,     1,     1,     2,
        1,     1,     2,     1,     1,     2,     1,     3,     1,     1,
        1,     1,     1,     1,     1,     6,     1,     1,     0,     1,
-       1,     2,     1,     1,     1,     1,     1,     1,     1,     1,
        1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
-       1,     1,     1,     1,     1,     1,     1,     1,     1
+       1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
+       1,     1,     1,     1,     1,     1,     1,     1
 };
 
 
@@ -1902,21 +1901,21 @@ yyreduce:
 #line 212 "src/Slice/Grammar.y"
 {
 }
-#line 1906 "src/Slice/Grammar.cpp"
+#line 1905 "src/Slice/Grammar.cpp"
     break;
 
   case 3: /* opt_semicolon: ';'  */
 #line 220 "src/Slice/Grammar.y"
 {
 }
-#line 1913 "src/Slice/Grammar.cpp"
+#line 1912 "src/Slice/Grammar.cpp"
     break;
 
   case 4: /* opt_semicolon: %empty  */
 #line 223 "src/Slice/Grammar.y"
 {
 }
-#line 1920 "src/Slice/Grammar.cpp"
+#line 1919 "src/Slice/Grammar.cpp"
     break;
 
   case 5: /* file_metadata: "[[" metadata_list "]]"  */
@@ -1924,7 +1923,7 @@ yyreduce:
 {
     yyval = yyvsp[-1];
 }
-#line 1928 "src/Slice/Grammar.cpp"
+#line 1927 "src/Slice/Grammar.cpp"
     break;
 
   case 6: /* file_metadata: "[[" error "]]"  */
@@ -1932,7 +1931,7 @@ yyreduce:
 {
     yyval = make_shared<MetadataListTok>();
 }
-#line 1936 "src/Slice/Grammar.cpp"
+#line 1935 "src/Slice/Grammar.cpp"
     break;
 
   case 7: /* file_metadata: "[[" "]]"  */
@@ -1941,7 +1940,7 @@ yyreduce:
     currentUnit->warning((yyloc), WarningCategory::All, "No directives were provided in metadata list");
     yyval = make_shared<MetadataListTok>();
 }
-#line 1945 "src/Slice/Grammar.cpp"
+#line 1944 "src/Slice/Grammar.cpp"
     break;
 
   case 8: /* local_metadata: "[" metadata_list "]"  */
@@ -1949,7 +1948,7 @@ yyreduce:
 {
     yyval = yyvsp[-1];
 }
-#line 1953 "src/Slice/Grammar.cpp"
+#line 1952 "src/Slice/Grammar.cpp"
     break;
 
   case 9: /* local_metadata: "[" error "]"  */
@@ -1957,7 +1956,7 @@ yyreduce:
 {
     yyval = make_shared<MetadataListTok>();
 }
-#line 1961 "src/Slice/Grammar.cpp"
+#line 1960 "src/Slice/Grammar.cpp"
     break;
 
   case 10: /* local_metadata: "[" "]"  */
@@ -1966,14 +1965,14 @@ yyreduce:
     currentUnit->warning((yyloc), WarningCategory::All, "No directives were provided in metadata list");
     yyval = make_shared<MetadataListTok>();
 }
-#line 1970 "src/Slice/Grammar.cpp"
+#line 1969 "src/Slice/Grammar.cpp"
     break;
 
   case 11: /* metadata: metadata_directives  */
 #line 267 "src/Slice/Grammar.y"
 {
 }
-#line 1977 "src/Slice/Grammar.cpp"
+#line 1976 "src/Slice/Grammar.cpp"
     break;
 
   case 12: /* metadata: %empty  */
@@ -1981,7 +1980,7 @@ yyreduce:
 {
     yyval = make_shared<MetadataListTok>();
 }
-#line 1985 "src/Slice/Grammar.cpp"
+#line 1984 "src/Slice/Grammar.cpp"
     break;
 
   case 13: /* metadata_directives: local_metadata  */
@@ -1989,7 +1988,7 @@ yyreduce:
 {
     yyval = yyvsp[0];
 }
-#line 1993 "src/Slice/Grammar.cpp"
+#line 1992 "src/Slice/Grammar.cpp"
     break;
 
   case 14: /* metadata_directives: metadata_directives local_metadata  */
@@ -2000,7 +1999,7 @@ yyreduce:
     metadata1->v.splice(metadata1->v.end(), std::move(metadata2->v));
     yyval = metadata1;
 }
-#line 2004 "src/Slice/Grammar.cpp"
+#line 2003 "src/Slice/Grammar.cpp"
     break;
 
   case 15: /* definitions: definitions file_metadata  */
@@ -2012,7 +2011,7 @@ yyreduce:
         currentUnit->addFileMetadata(std::move(metadata->v), (yylsp[0]));
     }
 }
-#line 2016 "src/Slice/Grammar.cpp"
+#line 2015 "src/Slice/Grammar.cpp"
     break;
 
   case 16: /* definitions: definitions metadata definition  */
@@ -2025,14 +2024,14 @@ yyreduce:
         contained->appendMetadata(std::move(metadata->v));
     }
 }
-#line 2029 "src/Slice/Grammar.cpp"
+#line 2028 "src/Slice/Grammar.cpp"
     break;
 
   case 17: /* definitions: %empty  */
 #line 312 "src/Slice/Grammar.y"
 {
 }
-#line 2036 "src/Slice/Grammar.cpp"
+#line 2035 "src/Slice/Grammar.cpp"
     break;
 
   case 18: /* definition: module_def opt_semicolon  */
@@ -2040,7 +2039,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Module>(yyvsp[-1]));
 }
-#line 2044 "src/Slice/Grammar.cpp"
+#line 2043 "src/Slice/Grammar.cpp"
     break;
 
   case 19: /* definition: class_decl ';'  */
@@ -2048,7 +2047,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr || dynamic_pointer_cast<ClassDecl>(yyvsp[-1]));
 }
-#line 2052 "src/Slice/Grammar.cpp"
+#line 2051 "src/Slice/Grammar.cpp"
     break;
 
   case 20: /* definition: class_def opt_semicolon  */
@@ -2056,7 +2055,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr || dynamic_pointer_cast<ClassDef>(yyvsp[-1]));
 }
-#line 2060 "src/Slice/Grammar.cpp"
+#line 2059 "src/Slice/Grammar.cpp"
     break;
 
   case 21: /* definition: interface_decl ';'  */
@@ -2064,7 +2063,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr || dynamic_pointer_cast<InterfaceDecl>(yyvsp[-1]));
 }
-#line 2068 "src/Slice/Grammar.cpp"
+#line 2067 "src/Slice/Grammar.cpp"
     break;
 
   case 22: /* definition: interface_def opt_semicolon  */
@@ -2072,7 +2071,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr || dynamic_pointer_cast<InterfaceDef>(yyvsp[-1]));
 }
-#line 2076 "src/Slice/Grammar.cpp"
+#line 2075 "src/Slice/Grammar.cpp"
     break;
 
   case 23: /* definition: exception_decl ';'  */
@@ -2080,7 +2079,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr);
 }
-#line 2084 "src/Slice/Grammar.cpp"
+#line 2083 "src/Slice/Grammar.cpp"
     break;
 
   case 24: /* definition: exception_def opt_semicolon  */
@@ -2088,7 +2087,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Exception>(yyvsp[-1]));
 }
-#line 2092 "src/Slice/Grammar.cpp"
+#line 2091 "src/Slice/Grammar.cpp"
     break;
 
   case 25: /* definition: struct_decl ';'  */
@@ -2096,7 +2095,7 @@ yyreduce:
 {
     assert(yyvsp[-1] == nullptr);
 }
-#line 2100 "src/Slice/Grammar.cpp"
+#line 2099 "src/Slice/Grammar.cpp"
     break;
 
   case 26: /* definition: struct_def opt_semicolon  */
@@ -2104,7 +2103,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Struct>(yyvsp[-1]));
 }
-#line 2108 "src/Slice/Grammar.cpp"
+#line 2107 "src/Slice/Grammar.cpp"
     break;
 
   case 27: /* definition: sequence_def ';'  */
@@ -2112,7 +2111,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Sequence>(yyvsp[-1]));
 }
-#line 2116 "src/Slice/Grammar.cpp"
+#line 2115 "src/Slice/Grammar.cpp"
     break;
 
   case 28: /* definition: dictionary_def ';'  */
@@ -2120,7 +2119,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Dictionary>(yyvsp[-1]));
 }
-#line 2124 "src/Slice/Grammar.cpp"
+#line 2123 "src/Slice/Grammar.cpp"
     break;
 
   case 29: /* definition: enum_def opt_semicolon  */
@@ -2128,7 +2127,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Enum>(yyvsp[-1]));
 }
-#line 2132 "src/Slice/Grammar.cpp"
+#line 2131 "src/Slice/Grammar.cpp"
     break;
 
   case 30: /* definition: const_def ';'  */
@@ -2136,7 +2135,7 @@ yyreduce:
 {
     assert(dynamic_pointer_cast<Const>(yyvsp[-1]));
 }
-#line 2140 "src/Slice/Grammar.cpp"
+#line 2139 "src/Slice/Grammar.cpp"
     break;
 
   case 31: /* definition: error ';'  */
@@ -2144,7 +2143,7 @@ yyreduce:
 {
     yyerrok;
 }
-#line 2148 "src/Slice/Grammar.cpp"
+#line 2147 "src/Slice/Grammar.cpp"
     break;
 
   case 32: /* @1: %empty  */
@@ -2160,7 +2159,7 @@ yyreduce:
     currentUnit->pushContainer(module);
     yyval = module;
 }
-#line 2164 "src/Slice/Grammar.cpp"
+#line 2163 "src/Slice/Grammar.cpp"
     break;
 
   case 33: /* module_def: "module keyword" unscoped_definition_name @1 '{' definitions '}'  */
@@ -2169,7 +2168,7 @@ yyreduce:
     currentUnit->popContainer();
     yyval = yyvsp[-3];
 }
-#line 2173 "src/Slice/Grammar.cpp"
+#line 2172 "src/Slice/Grammar.cpp"
     break;
 
   case 34: /* @2: %empty  */
@@ -2209,7 +2208,7 @@ yyreduce:
         yyval = cont = module;
     }
 }
-#line 2213 "src/Slice/Grammar.cpp"
+#line 2212 "src/Slice/Grammar.cpp"
     break;
 
   case 35: /* module_def: "module keyword" "scoped identifier" @2 '{' definitions '}'  */
@@ -2237,7 +2236,7 @@ yyreduce:
     yyval = currentUnit->currentContainer();
     currentUnit->popContainer();
 }
-#line 2241 "src/Slice/Grammar.cpp"
+#line 2240 "src/Slice/Grammar.cpp"
     break;
 
   case 36: /* exception_decl: "exception keyword" definition_name  */
@@ -2246,7 +2245,7 @@ yyreduce:
     currentUnit->error((yyloc), "exceptions cannot be forward declared");
     yyval = nullptr;
 }
-#line 2250 "src/Slice/Grammar.cpp"
+#line 2249 "src/Slice/Grammar.cpp"
     break;
 
   case 37: /* @3: %empty  */
@@ -2261,7 +2260,7 @@ yyreduce:
     currentUnit->pushContainer(ex);
     yyval = ex;
 }
-#line 2265 "src/Slice/Grammar.cpp"
+#line 2264 "src/Slice/Grammar.cpp"
     break;
 
   case 38: /* exception_def: "exception keyword" definition_name exception_extends @3 '{' data_members '}'  */
@@ -2270,7 +2269,7 @@ yyreduce:
     currentUnit->popContainer();
     yyval = yyvsp[-3];
 }
-#line 2274 "src/Slice/Grammar.cpp"
+#line 2273 "src/Slice/Grammar.cpp"
     break;
 
   case 39: /* exception_extends: extends scoped_name  */
@@ -2282,7 +2281,7 @@ yyreduce:
     cont->checkHasChangedMeaning(scoped->v, (yylsp[0]));
     yyval = contained;
 }
-#line 2286 "src/Slice/Grammar.cpp"
+#line 2285 "src/Slice/Grammar.cpp"
     break;
 
   case 40: /* exception_extends: %empty  */
@@ -2290,7 +2289,7 @@ yyreduce:
 {
     yyval = nullptr;
 }
-#line 2294 "src/Slice/Grammar.cpp"
+#line 2293 "src/Slice/Grammar.cpp"
     break;
 
   case 41: /* type_id: type definition_name  */
@@ -2300,7 +2299,7 @@ yyreduce:
     auto ident = dynamic_pointer_cast<StringTok>(yyvsp[0]);
     yyval = make_shared<TypeStringTok>(type, ident->v, (yylsp[0]));
 }
-#line 2304 "src/Slice/Grammar.cpp"
+#line 2303 "src/Slice/Grammar.cpp"
     break;
 
   case 42: /* optional: "optional keyword" '(' integer_constant ')'  */
@@ -2317,7 +2316,7 @@ yyreduce:
     auto m = make_shared<OptionalDefTok>(tag);
     yyval = m;
 }
-#line 2321 "src/Slice/Grammar.cpp"
+#line 2320 "src/Slice/Grammar.cpp"
     break;
 
   case 43: /* optional: "optional keyword" '(' ')'  */
@@ -2327,7 +2326,7 @@ yyreduce:
     auto m = make_shared<OptionalDefTok>(-1); // Dummy
     yyval = m;
 }
-#line 2331 "src/Slice/Grammar.cpp"
+#line 2330 "src/Slice/Grammar.cpp"
     break;
 
   case 44: /* optional: "optional keyword"  */
@@ -2337,7 +2336,7 @@ yyreduce:
     auto m = make_shared<OptionalDefTok>(-1); // Dummy
     yyval = m;
 }
-#line 2341 "src/Slice/Grammar.cpp"
+#line 2340 "src/Slice/Grammar.cpp"
     break;
 
   case 45: /* optional_type_id: optional type_id  */
@@ -2359,7 +2358,7 @@ yyreduce:
 
     yyval = m;
 }
-#line 2363 "src/Slice/Grammar.cpp"
+#line 2362 "src/Slice/Grammar.cpp"
     break;
 
   case 46: /* optional_type_id: type_id  */
@@ -2372,7 +2371,7 @@ yyreduce:
     m->nameSpan = ts->nameSpan;
     yyval = m;
 }
-#line 2376 "src/Slice/Grammar.cpp"
+#line 2375 "src/Slice/Grammar.cpp"
     break;
 
   case 47: /* struct_decl: "struct keyword" definition_name  */
@@ -2381,7 +2380,7 @@ yyreduce:
     currentUnit->error((yyloc), "structs cannot be forward declared");
     yyval = nullptr; // Dummy
 }
-#line 2385 "src/Slice/Grammar.cpp"
+#line 2384 "src/Slice/Grammar.cpp"
     break;
 
   case 48: /* @4: %empty  */
@@ -2395,7 +2394,7 @@ yyreduce:
     currentUnit->pushContainer(st);
     yyval = st;
 }
-#line 2399 "src/Slice/Grammar.cpp"
+#line 2398 "src/Slice/Grammar.cpp"
     break;
 
   case 49: /* struct_def: "struct keyword" definition_name @4 '{' data_members '}'  */
@@ -2411,7 +2410,7 @@ yyreduce:
     }
     yyval = st;
 }
-#line 2415 "src/Slice/Grammar.cpp"
+#line 2414 "src/Slice/Grammar.cpp"
     break;
 
   case 50: /* class_name: "class keyword" "identifier"  */
@@ -2421,7 +2420,7 @@ yyreduce:
     yyval = yyvsp[0];
     (yyloc) = (yylsp[0]);
 }
-#line 2425 "src/Slice/Grammar.cpp"
+#line 2424 "src/Slice/Grammar.cpp"
     break;
 
   case 51: /* class_name: "class keyword" keyword  */
@@ -2432,7 +2431,7 @@ yyreduce:
     yyval = yyvsp[0]; // Dummy
     (yyloc) = (yylsp[0]);
 }
-#line 2436 "src/Slice/Grammar.cpp"
+#line 2435 "src/Slice/Grammar.cpp"
     break;
 
   case 52: /* class_id: class_name '(' integer_constant ')'  */
@@ -2457,7 +2456,7 @@ yyreduce:
     classId->t = id;
     yyval = classId;
 }
-#line 2461 "src/Slice/Grammar.cpp"
+#line 2460 "src/Slice/Grammar.cpp"
     break;
 
   case 53: /* class_id: class_name  */
@@ -2469,7 +2468,7 @@ yyreduce:
     classId->t = -1;
     yyval = classId;
 }
-#line 2473 "src/Slice/Grammar.cpp"
+#line 2472 "src/Slice/Grammar.cpp"
     break;
 
   case 54: /* class_decl: class_name  */
@@ -2480,7 +2479,7 @@ yyreduce:
     ClassDeclPtr cl = cont->createClassDecl(ident->v, (yylsp[0]));
     yyval = cl;
 }
-#line 2484 "src/Slice/Grammar.cpp"
+#line 2483 "src/Slice/Grammar.cpp"
     break;
 
   case 55: /* @5: %empty  */
@@ -2501,7 +2500,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 2505 "src/Slice/Grammar.cpp"
+#line 2504 "src/Slice/Grammar.cpp"
     break;
 
   case 56: /* class_def: class_id class_extends @5 '{' data_members '}'  */
@@ -2517,7 +2516,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 2521 "src/Slice/Grammar.cpp"
+#line 2520 "src/Slice/Grammar.cpp"
     break;
 
   case 57: /* class_extends: extends scoped_name  */
@@ -2547,7 +2546,7 @@ yyreduce:
         }
     }
 }
-#line 2551 "src/Slice/Grammar.cpp"
+#line 2550 "src/Slice/Grammar.cpp"
     break;
 
   case 58: /* class_extends: %empty  */
@@ -2555,21 +2554,21 @@ yyreduce:
 {
     yyval = nullptr;
 }
-#line 2559 "src/Slice/Grammar.cpp"
+#line 2558 "src/Slice/Grammar.cpp"
     break;
 
   case 59: /* extends: "extends keyword"  */
 #line 754 "src/Slice/Grammar.y"
 {
 }
-#line 2566 "src/Slice/Grammar.cpp"
+#line 2565 "src/Slice/Grammar.cpp"
     break;
 
   case 60: /* extends: ':'  */
 #line 757 "src/Slice/Grammar.y"
 {
 }
-#line 2573 "src/Slice/Grammar.cpp"
+#line 2572 "src/Slice/Grammar.cpp"
     break;
 
   case 61: /* data_members: metadata data_member ';' data_members  */
@@ -2582,14 +2581,14 @@ yyreduce:
         contained->appendMetadata(std::move(metadata->v));
     }
 }
-#line 2586 "src/Slice/Grammar.cpp"
+#line 2585 "src/Slice/Grammar.cpp"
     break;
 
   case 62: /* data_members: error ';' data_members  */
 #line 774 "src/Slice/Grammar.y"
 {
 }
-#line 2593 "src/Slice/Grammar.cpp"
+#line 2592 "src/Slice/Grammar.cpp"
     break;
 
   case 63: /* data_members: metadata data_member  */
@@ -2597,14 +2596,14 @@ yyreduce:
 {
     currentUnit->error(endOf((yylsp[0])), "';' missing after definition");
 }
-#line 2601 "src/Slice/Grammar.cpp"
+#line 2600 "src/Slice/Grammar.cpp"
     break;
 
   case 64: /* data_members: %empty  */
 #line 781 "src/Slice/Grammar.y"
 {
 }
-#line 2608 "src/Slice/Grammar.cpp"
+#line 2607 "src/Slice/Grammar.cpp"
     break;
 
   case 65: /* data_member: optional_type_id  */
@@ -2652,7 +2651,7 @@ yyreduce:
     }
     yyval = dm;
 }
-#line 2656 "src/Slice/Grammar.cpp"
+#line 2655 "src/Slice/Grammar.cpp"
     break;
 
   case 66: /* data_member: optional_type_id '=' const_initializer  */
@@ -2701,7 +2700,7 @@ yyreduce:
     }
     yyval = dm;
 }
-#line 2705 "src/Slice/Grammar.cpp"
+#line 2704 "src/Slice/Grammar.cpp"
     break;
 
   case 67: /* return_type: optional type  */
@@ -2720,7 +2719,7 @@ yyreduce:
 
     yyval = m;
 }
-#line 2724 "src/Slice/Grammar.cpp"
+#line 2723 "src/Slice/Grammar.cpp"
     break;
 
   case 68: /* return_type: type  */
@@ -2730,7 +2729,7 @@ yyreduce:
     m->type = dynamic_pointer_cast<Type>(yyvsp[0]);
     yyval = m;
 }
-#line 2734 "src/Slice/Grammar.cpp"
+#line 2733 "src/Slice/Grammar.cpp"
     break;
 
   case 69: /* return_type: "void keyword"  */
@@ -2739,7 +2738,7 @@ yyreduce:
     auto m = make_shared<OptionalDefTok>(-1);
     yyval = m;
 }
-#line 2743 "src/Slice/Grammar.cpp"
+#line 2742 "src/Slice/Grammar.cpp"
     break;
 
   case 70: /* idempotent_modifier: "idempotent keyword"  */
@@ -2747,7 +2746,7 @@ yyreduce:
 {
     yyval = make_shared<BoolTok>(true);
 }
-#line 2751 "src/Slice/Grammar.cpp"
+#line 2750 "src/Slice/Grammar.cpp"
     break;
 
   case 71: /* idempotent_modifier: %empty  */
@@ -2755,27 +2754,27 @@ yyreduce:
 {
     yyval = make_shared<BoolTok>(false);
 }
-#line 2759 "src/Slice/Grammar.cpp"
+#line 2758 "src/Slice/Grammar.cpp"
     break;
 
-  case 72: /* operation_preamble: idempotent_modifier return_type definition_name_open  */
+  case 72: /* operation_preamble: idempotent_modifier return_type definition_name '('  */
 #line 927 "src/Slice/Grammar.y"
 {
-    bool isIdempotent = dynamic_pointer_cast<BoolTok>(yyvsp[-2])->v;
-    auto returnType = dynamic_pointer_cast<OptionalDefTok>(yyvsp[-1]);
-    string name = dynamic_pointer_cast<StringTok>(yyvsp[0])->v;
+    bool isIdempotent = dynamic_pointer_cast<BoolTok>(yyvsp[-3])->v;
+    auto returnType = dynamic_pointer_cast<OptionalDefTok>(yyvsp[-2]);
+    string name = dynamic_pointer_cast<StringTok>(yyvsp[-1])->v;
     auto interface = dynamic_pointer_cast<InterfaceDef>(currentUnit->currentContainer());
     if (interface)
     {
         OperationPtr op = interface->createOperation(
             name,
-            (yylsp[0]),
+            (yylsp[-1]),
             returnType->type,
             returnType->isOptional,
             returnType->tag,
             isIdempotent ? Operation::Idempotent : Operation::Normal);
 
-        interface->checkHasChangedMeaning(name, (yylsp[0]), op);
+        interface->checkHasChangedMeaning(name, (yylsp[-1]), op);
         currentUnit->pushContainer(op);
         yyval = op;
     }
@@ -2784,7 +2783,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 2788 "src/Slice/Grammar.cpp"
+#line 2787 "src/Slice/Grammar.cpp"
     break;
 
   case 73: /* @6: %empty  */
@@ -2811,7 +2810,7 @@ yyreduce:
     }
     yyval = yyvsp[-2];
 }
-#line 2815 "src/Slice/Grammar.cpp"
+#line 2814 "src/Slice/Grammar.cpp"
     break;
 
   case 74: /* operation: operation_preamble parameters ')' @6 throws  */
@@ -2825,7 +2824,7 @@ yyreduce:
         op->setExceptionList(el->v, (yylsp[0]));
     }
 }
-#line 2829 "src/Slice/Grammar.cpp"
+#line 2828 "src/Slice/Grammar.cpp"
     break;
 
   case 75: /* @7: %empty  */
@@ -2838,7 +2837,7 @@ yyreduce:
     yyval = yyvsp[-2];
     yyerrok; // Signal that the error has been recovered from.
 }
-#line 2842 "src/Slice/Grammar.cpp"
+#line 2841 "src/Slice/Grammar.cpp"
     break;
 
   case 76: /* operation: operation_preamble error ')' @7 throws  */
@@ -2852,7 +2851,7 @@ yyreduce:
         op->setExceptionList(el->v, (yylsp[0])); // Dummy
     }
 }
-#line 2856 "src/Slice/Grammar.cpp"
+#line 2855 "src/Slice/Grammar.cpp"
     break;
 
   case 77: /* interface_id: "interface keyword" "identifier"  */
@@ -2862,7 +2861,7 @@ yyreduce:
     yyval = yyvsp[0];
     (yyloc) = (yylsp[0]);
 }
-#line 2866 "src/Slice/Grammar.cpp"
+#line 2865 "src/Slice/Grammar.cpp"
     break;
 
   case 78: /* interface_id: "interface keyword" keyword  */
@@ -2873,7 +2872,7 @@ yyreduce:
     yyval = yyvsp[0]; // Dummy
     (yyloc) = (yylsp[0]);
 }
-#line 2877 "src/Slice/Grammar.cpp"
+#line 2876 "src/Slice/Grammar.cpp"
     break;
 
   case 79: /* interface_decl: interface_id  */
@@ -2885,7 +2884,7 @@ yyreduce:
     cont->checkHasChangedMeaning(ident->v, (yylsp[0]), cl);
     yyval = cl;
 }
-#line 2889 "src/Slice/Grammar.cpp"
+#line 2888 "src/Slice/Grammar.cpp"
     break;
 
   case 80: /* @8: %empty  */
@@ -2906,7 +2905,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 2910 "src/Slice/Grammar.cpp"
+#line 2909 "src/Slice/Grammar.cpp"
     break;
 
   case 81: /* interface_def: interface_id interface_extends @8 '{' operations '}'  */
@@ -2922,7 +2921,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 2926 "src/Slice/Grammar.cpp"
+#line 2925 "src/Slice/Grammar.cpp"
     break;
 
   case 82: /* interface_list: interface_list ',' scoped_name  */
@@ -2936,7 +2935,7 @@ yyreduce:
     }
     yyval = interfaces;
 }
-#line 2940 "src/Slice/Grammar.cpp"
+#line 2939 "src/Slice/Grammar.cpp"
     break;
 
   case 83: /* interface_list: scoped_name  */
@@ -2950,7 +2949,7 @@ yyreduce:
     }
     yyval = interfaces;
 }
-#line 2954 "src/Slice/Grammar.cpp"
+#line 2953 "src/Slice/Grammar.cpp"
     break;
 
   case 84: /* interface_list: "Object keyword"  */
@@ -2959,7 +2958,7 @@ yyreduce:
     currentUnit->error((yylsp[0]), "illegal inheritance from type Object");
     yyval = make_shared<InterfaceListTok>(); // Dummy
 }
-#line 2963 "src/Slice/Grammar.cpp"
+#line 2962 "src/Slice/Grammar.cpp"
     break;
 
   case 85: /* interface_list: "Value keyword"  */
@@ -2968,7 +2967,7 @@ yyreduce:
     currentUnit->error((yylsp[0]), "illegal inheritance from type Value");
     yyval = make_shared<InterfaceListTok>(); // Dummy
 }
-#line 2972 "src/Slice/Grammar.cpp"
+#line 2971 "src/Slice/Grammar.cpp"
     break;
 
   case 86: /* interface_extends: extends interface_list  */
@@ -2976,7 +2975,7 @@ yyreduce:
 {
     yyval = yyvsp[0];
 }
-#line 2980 "src/Slice/Grammar.cpp"
+#line 2979 "src/Slice/Grammar.cpp"
     break;
 
   case 87: /* interface_extends: %empty  */
@@ -2984,7 +2983,7 @@ yyreduce:
 {
     yyval = make_shared<InterfaceListTok>();
 }
-#line 2988 "src/Slice/Grammar.cpp"
+#line 2987 "src/Slice/Grammar.cpp"
     break;
 
   case 88: /* operations: metadata operation ';' operations  */
@@ -2997,14 +2996,14 @@ yyreduce:
         contained->appendMetadata(std::move(metadata->v));
     }
 }
-#line 3001 "src/Slice/Grammar.cpp"
+#line 3000 "src/Slice/Grammar.cpp"
     break;
 
   case 89: /* operations: error ';' operations  */
 #line 1136 "src/Slice/Grammar.y"
 {
 }
-#line 3008 "src/Slice/Grammar.cpp"
+#line 3007 "src/Slice/Grammar.cpp"
     break;
 
   case 90: /* operations: metadata operation  */
@@ -3012,14 +3011,14 @@ yyreduce:
 {
     currentUnit->error(endOf((yylsp[0])), "';' missing after definition");
 }
-#line 3016 "src/Slice/Grammar.cpp"
+#line 3015 "src/Slice/Grammar.cpp"
     break;
 
   case 91: /* operations: %empty  */
 #line 1143 "src/Slice/Grammar.y"
 {
 }
-#line 3023 "src/Slice/Grammar.cpp"
+#line 3022 "src/Slice/Grammar.cpp"
     break;
 
   case 92: /* exception_list: exception_list ',' exception  */
@@ -3033,7 +3032,7 @@ yyreduce:
     }
     yyval = exceptionList;
 }
-#line 3037 "src/Slice/Grammar.cpp"
+#line 3036 "src/Slice/Grammar.cpp"
     break;
 
   case 93: /* exception_list: exception  */
@@ -3047,7 +3046,7 @@ yyreduce:
     }
     yyval = exceptionList;
 }
-#line 3051 "src/Slice/Grammar.cpp"
+#line 3050 "src/Slice/Grammar.cpp"
     break;
 
   case 94: /* exception: scoped_name  */
@@ -3062,7 +3061,7 @@ yyreduce:
     }
     yyval = exception;
 }
-#line 3066 "src/Slice/Grammar.cpp"
+#line 3065 "src/Slice/Grammar.cpp"
     break;
 
   case 95: /* exception: keyword  */
@@ -3078,7 +3077,7 @@ yyreduce:
     }
     yyval = exception;
 }
-#line 3082 "src/Slice/Grammar.cpp"
+#line 3081 "src/Slice/Grammar.cpp"
     break;
 
   case 96: /* sequence_def: "sequence keyword" '<' metadata type '>' definition_name  */
@@ -3090,7 +3089,7 @@ yyreduce:
     ContainerPtr cont = currentUnit->currentContainer();
     yyval = cont->createSequence(ident->v, (yylsp[0]), type, std::move(metadata->v));
 }
-#line 3094 "src/Slice/Grammar.cpp"
+#line 3093 "src/Slice/Grammar.cpp"
     break;
 
   case 97: /* dictionary_def: "dictionary keyword" '<' metadata type ',' metadata type '>' definition_name  */
@@ -3110,7 +3109,7 @@ yyreduce:
         valueType,
         std::move(valueMetadata->v));
 }
-#line 3114 "src/Slice/Grammar.cpp"
+#line 3113 "src/Slice/Grammar.cpp"
     break;
 
   case 98: /* @9: %empty  */
@@ -3123,7 +3122,7 @@ yyreduce:
     currentUnit->pushContainer(en);
     yyval = en;
 }
-#line 3127 "src/Slice/Grammar.cpp"
+#line 3126 "src/Slice/Grammar.cpp"
     break;
 
   case 99: /* enum_def: "enum keyword" definition_name @9 '{' enumerators '}'  */
@@ -3138,7 +3137,7 @@ yyreduce:
     currentUnit->popContainer();
     yyval = en;
 }
-#line 3142 "src/Slice/Grammar.cpp"
+#line 3141 "src/Slice/Grammar.cpp"
     break;
 
   case 101: /* enumerators: enumerator_list ','  */
@@ -3146,7 +3145,7 @@ yyreduce:
 {
     yyval = yyvsp[-1];
 }
-#line 3150 "src/Slice/Grammar.cpp"
+#line 3149 "src/Slice/Grammar.cpp"
     break;
 
   case 102: /* enumerators: %empty  */
@@ -3154,7 +3153,7 @@ yyreduce:
 {
     yyval = make_shared<EnumeratorListTok>(); // Empty list
 }
-#line 3158 "src/Slice/Grammar.cpp"
+#line 3157 "src/Slice/Grammar.cpp"
     break;
 
   case 103: /* enumerator_list: enumerator_list ',' metadata enumerator  */
@@ -3170,7 +3169,7 @@ yyreduce:
     enumeratorList->v.push_back(enumerator);
     yyval = enumeratorList;
 }
-#line 3174 "src/Slice/Grammar.cpp"
+#line 3173 "src/Slice/Grammar.cpp"
     break;
 
   case 104: /* enumerator_list: metadata enumerator  */
@@ -3186,7 +3185,7 @@ yyreduce:
     enumeratorList->v.push_back(enumerator);
     yyval = enumeratorList;
 }
-#line 3190 "src/Slice/Grammar.cpp"
+#line 3189 "src/Slice/Grammar.cpp"
     break;
 
   case 105: /* enumerator: "identifier"  */
@@ -3196,7 +3195,7 @@ yyreduce:
     EnumPtr cont = dynamic_pointer_cast<Enum>(currentUnit->currentContainer());
     yyval = cont->createEnumerator(ident->v, (yylsp[0]), nullopt);
 }
-#line 3200 "src/Slice/Grammar.cpp"
+#line 3199 "src/Slice/Grammar.cpp"
     break;
 
   case 106: /* enumerator: "identifier" '=' integer_constant  */
@@ -3216,7 +3215,7 @@ yyreduce:
         yyval = cont->createEnumerator(ident->v, (yylsp[-2]), nullopt); // Dummy
     }
 }
-#line 3220 "src/Slice/Grammar.cpp"
+#line 3219 "src/Slice/Grammar.cpp"
     break;
 
   case 107: /* enumerator: keyword  */
@@ -3227,7 +3226,7 @@ yyreduce:
     currentUnit->error((yylsp[0]), "keyword '" + ident->v + "' cannot be used as enumerator");
     yyval = cont->createEnumerator(ident->v, (yylsp[0]), nullopt); // Dummy
 }
-#line 3231 "src/Slice/Grammar.cpp"
+#line 3230 "src/Slice/Grammar.cpp"
     break;
 
   case 108: /* parameter: optional_type_id  */
@@ -3244,7 +3243,7 @@ yyreduce:
     }
     yyval = param;
 }
-#line 3248 "src/Slice/Grammar.cpp"
+#line 3247 "src/Slice/Grammar.cpp"
     break;
 
   case 109: /* parameter: "out keyword" parameter  */
@@ -3256,7 +3255,7 @@ yyreduce:
     }
     yyval = yyvsp[0];
 }
-#line 3260 "src/Slice/Grammar.cpp"
+#line 3259 "src/Slice/Grammar.cpp"
     break;
 
   case 110: /* parameter: local_metadata parameter  */
@@ -3269,7 +3268,7 @@ yyreduce:
     }
     yyval = yyvsp[0];
 }
-#line 3273 "src/Slice/Grammar.cpp"
+#line 3272 "src/Slice/Grammar.cpp"
     break;
 
   case 115: /* throws: "throws keyword" exception_list  */
@@ -3277,7 +3276,7 @@ yyreduce:
 {
     yyval = yyvsp[0];
 }
-#line 3281 "src/Slice/Grammar.cpp"
+#line 3280 "src/Slice/Grammar.cpp"
     break;
 
   case 116: /* throws: %empty  */
@@ -3285,81 +3284,81 @@ yyreduce:
 {
     yyval = make_shared<ExceptionListTok>();
 }
-#line 3289 "src/Slice/Grammar.cpp"
+#line 3288 "src/Slice/Grammar.cpp"
     break;
 
   case 117: /* scoped_name: "identifier"  */
 #line 1402 "src/Slice/Grammar.y"
 {
 }
-#line 3296 "src/Slice/Grammar.cpp"
+#line 3295 "src/Slice/Grammar.cpp"
     break;
 
   case 118: /* scoped_name: "scoped identifier"  */
 #line 1405 "src/Slice/Grammar.y"
 {
 }
-#line 3303 "src/Slice/Grammar.cpp"
+#line 3302 "src/Slice/Grammar.cpp"
     break;
 
   case 119: /* builtin: "bool keyword"  */
 #line 1412 "src/Slice/Grammar.y"
            {}
-#line 3309 "src/Slice/Grammar.cpp"
+#line 3308 "src/Slice/Grammar.cpp"
     break;
 
   case 120: /* builtin: "byte keyword"  */
 #line 1413 "src/Slice/Grammar.y"
            {}
-#line 3315 "src/Slice/Grammar.cpp"
+#line 3314 "src/Slice/Grammar.cpp"
     break;
 
   case 121: /* builtin: "short keyword"  */
 #line 1414 "src/Slice/Grammar.y"
             {}
-#line 3321 "src/Slice/Grammar.cpp"
+#line 3320 "src/Slice/Grammar.cpp"
     break;
 
   case 122: /* builtin: "int keyword"  */
 #line 1415 "src/Slice/Grammar.y"
           {}
-#line 3327 "src/Slice/Grammar.cpp"
+#line 3326 "src/Slice/Grammar.cpp"
     break;
 
   case 123: /* builtin: "long keyword"  */
 #line 1416 "src/Slice/Grammar.y"
            {}
-#line 3333 "src/Slice/Grammar.cpp"
+#line 3332 "src/Slice/Grammar.cpp"
     break;
 
   case 124: /* builtin: "float keyword"  */
 #line 1417 "src/Slice/Grammar.y"
             {}
-#line 3339 "src/Slice/Grammar.cpp"
+#line 3338 "src/Slice/Grammar.cpp"
     break;
 
   case 125: /* builtin: "double keyword"  */
 #line 1418 "src/Slice/Grammar.y"
              {}
-#line 3345 "src/Slice/Grammar.cpp"
+#line 3344 "src/Slice/Grammar.cpp"
     break;
 
   case 126: /* builtin: "string keyword"  */
 #line 1419 "src/Slice/Grammar.y"
              {}
-#line 3351 "src/Slice/Grammar.cpp"
+#line 3350 "src/Slice/Grammar.cpp"
     break;
 
   case 127: /* builtin: "Object keyword"  */
 #line 1420 "src/Slice/Grammar.y"
              {}
-#line 3357 "src/Slice/Grammar.cpp"
+#line 3356 "src/Slice/Grammar.cpp"
     break;
 
   case 128: /* builtin: "Value keyword"  */
 #line 1421 "src/Slice/Grammar.y"
             {}
-#line 3363 "src/Slice/Grammar.cpp"
+#line 3362 "src/Slice/Grammar.cpp"
     break;
 
   case 129: /* type: "Object keyword" '*'  */
@@ -3367,7 +3366,7 @@ yyreduce:
 {
     yyval = currentUnit->createBuiltin(Builtin::KindObjectProxy);
 }
-#line 3371 "src/Slice/Grammar.cpp"
+#line 3370 "src/Slice/Grammar.cpp"
     break;
 
   case 130: /* type: builtin  */
@@ -3376,7 +3375,7 @@ yyreduce:
     auto typeName = dynamic_pointer_cast<StringTok>(yyvsp[0]);
     yyval = currentUnit->createBuiltin(Builtin::kindFromString(typeName->v).value());
 }
-#line 3380 "src/Slice/Grammar.cpp"
+#line 3379 "src/Slice/Grammar.cpp"
     break;
 
   case 131: /* type: scoped_name  */
@@ -3385,7 +3384,7 @@ yyreduce:
     auto scoped = dynamic_pointer_cast<StringTok>(yyvsp[0]);
     yyval = lookupTypeByName(scoped->v, (yylsp[0]), false);
 }
-#line 3389 "src/Slice/Grammar.cpp"
+#line 3388 "src/Slice/Grammar.cpp"
     break;
 
   case 132: /* type: scoped_name '*'  */
@@ -3394,7 +3393,7 @@ yyreduce:
     auto scoped = dynamic_pointer_cast<StringTok>(yyvsp[-1]);
     yyval = lookupTypeByName(scoped->v, (yylsp[-1]), true);
 }
-#line 3398 "src/Slice/Grammar.cpp"
+#line 3397 "src/Slice/Grammar.cpp"
     break;
 
   case 133: /* integer_constant: "integer literal"  */
@@ -3402,7 +3401,7 @@ yyreduce:
 {
     yyval = yyvsp[0];
 }
-#line 3406 "src/Slice/Grammar.cpp"
+#line 3405 "src/Slice/Grammar.cpp"
     break;
 
   case 134: /* integer_constant: scoped_name  */
@@ -3488,7 +3487,7 @@ yyreduce:
         yyval = nullptr;
     }
 }
-#line 3492 "src/Slice/Grammar.cpp"
+#line 3491 "src/Slice/Grammar.cpp"
     break;
 
   case 135: /* string_literal: "string literal" string_literal  */
@@ -3498,14 +3497,14 @@ yyreduce:
     auto str2 = dynamic_pointer_cast<StringTok>(yyvsp[0]);
     str1->v += str2->v;
 }
-#line 3502 "src/Slice/Grammar.cpp"
+#line 3501 "src/Slice/Grammar.cpp"
     break;
 
   case 136: /* string_literal: "string literal"  */
 #line 1548 "src/Slice/Grammar.y"
 {
 }
-#line 3509 "src/Slice/Grammar.cpp"
+#line 3508 "src/Slice/Grammar.cpp"
     break;
 
   case 137: /* metadata_list: metadata_list ',' string_literal  */
@@ -3519,7 +3518,7 @@ yyreduce:
 
     yyval = metadataList;
 }
-#line 3523 "src/Slice/Grammar.cpp"
+#line 3522 "src/Slice/Grammar.cpp"
     break;
 
   case 138: /* metadata_list: string_literal  */
@@ -3533,7 +3532,7 @@ yyreduce:
 
     yyval = metadataList;
 }
-#line 3537 "src/Slice/Grammar.cpp"
+#line 3536 "src/Slice/Grammar.cpp"
     break;
 
   case 139: /* const_initializer: "integer literal"  */
@@ -3546,7 +3545,7 @@ yyreduce:
     auto def = make_shared<ConstDefTok>(type, sstr.str());
     yyval = def;
 }
-#line 3550 "src/Slice/Grammar.cpp"
+#line 3549 "src/Slice/Grammar.cpp"
     break;
 
   case 140: /* const_initializer: "floating-point literal"  */
@@ -3559,7 +3558,7 @@ yyreduce:
     auto def = make_shared<ConstDefTok>(type, sstr.str());
     yyval = def;
 }
-#line 3563 "src/Slice/Grammar.cpp"
+#line 3562 "src/Slice/Grammar.cpp"
     break;
 
   case 141: /* const_initializer: scoped_name  */
@@ -3598,7 +3597,7 @@ yyreduce:
     }
     yyval = def;
 }
-#line 3602 "src/Slice/Grammar.cpp"
+#line 3601 "src/Slice/Grammar.cpp"
     break;
 
   case 142: /* const_initializer: "string literal"  */
@@ -3609,7 +3608,7 @@ yyreduce:
     auto def = make_shared<ConstDefTok>(type, literal->v);
     yyval = def;
 }
-#line 3613 "src/Slice/Grammar.cpp"
+#line 3612 "src/Slice/Grammar.cpp"
     break;
 
   case 143: /* const_initializer: "false keyword"  */
@@ -3620,7 +3619,7 @@ yyreduce:
     auto def = make_shared<ConstDefTok>(type, "false");
     yyval = def;
 }
-#line 3624 "src/Slice/Grammar.cpp"
+#line 3623 "src/Slice/Grammar.cpp"
     break;
 
   case 144: /* const_initializer: "true keyword"  */
@@ -3631,7 +3630,7 @@ yyreduce:
     auto def = make_shared<ConstDefTok>(type, "true");
     yyval = def;
 }
-#line 3635 "src/Slice/Grammar.cpp"
+#line 3634 "src/Slice/Grammar.cpp"
     break;
 
   case 145: /* const_def: "const keyword" metadata type definition_name '=' const_initializer  */
@@ -3650,7 +3649,7 @@ yyreduce:
         value->valueAsString,
         (yylsp[0]));
 }
-#line 3654 "src/Slice/Grammar.cpp"
+#line 3653 "src/Slice/Grammar.cpp"
     break;
 
   case 146: /* unscoped_definition_name: "identifier"  */
@@ -3659,7 +3658,7 @@ yyreduce:
     // All good, this is a valid identifier.
     yyval = yyvsp[0];
 }
-#line 3663 "src/Slice/Grammar.cpp"
+#line 3662 "src/Slice/Grammar.cpp"
     break;
 
   case 147: /* unscoped_definition_name: keyword  */
@@ -3671,7 +3670,7 @@ yyreduce:
     currentUnit->error((yylsp[0]), "keyword '" + ident->v + "' cannot be used as a name");
     yyval = ident;
 }
-#line 3675 "src/Slice/Grammar.cpp"
+#line 3674 "src/Slice/Grammar.cpp"
     break;
 
   case 148: /* unscoped_definition_name: %empty  */
@@ -3682,13 +3681,13 @@ yyreduce:
     currentUnit->error((yyloc), "missing name");
     yyval = make_shared<StringTok>();
 }
-#line 3686 "src/Slice/Grammar.cpp"
+#line 3685 "src/Slice/Grammar.cpp"
     break;
 
   case 149: /* definition_name: unscoped_definition_name  */
 #line 1704 "src/Slice/Grammar.y"
                            {}
-#line 3692 "src/Slice/Grammar.cpp"
+#line 3691 "src/Slice/Grammar.cpp"
     break;
 
   case 150: /* definition_name: "scoped identifier"  */
@@ -3699,181 +3698,173 @@ yyreduce:
     currentUnit->error((yylsp[0]), "definition names cannot be scoped: '" + (ident->v) + "'");
     yyval = ident;
 }
-#line 3703 "src/Slice/Grammar.cpp"
+#line 3702 "src/Slice/Grammar.cpp"
     break;
 
-  case 151: /* definition_name_open: definition_name '('  */
+  case 151: /* keyword: "module keyword"  */
+#line 1717 "src/Slice/Grammar.y"
+             {}
+#line 3708 "src/Slice/Grammar.cpp"
+    break;
+
+  case 152: /* keyword: "class keyword"  */
 #line 1718 "src/Slice/Grammar.y"
-{
-    yyval = yyvsp[-1];
-}
-#line 3711 "src/Slice/Grammar.cpp"
-    break;
-
-  case 152: /* keyword: "module keyword"  */
-#line 1726 "src/Slice/Grammar.y"
-             {}
-#line 3717 "src/Slice/Grammar.cpp"
-    break;
-
-  case 153: /* keyword: "class keyword"  */
-#line 1727 "src/Slice/Grammar.y"
             {}
-#line 3723 "src/Slice/Grammar.cpp"
+#line 3714 "src/Slice/Grammar.cpp"
     break;
 
-  case 154: /* keyword: "interface keyword"  */
-#line 1728 "src/Slice/Grammar.y"
+  case 153: /* keyword: "interface keyword"  */
+#line 1719 "src/Slice/Grammar.y"
                 {}
-#line 3729 "src/Slice/Grammar.cpp"
+#line 3720 "src/Slice/Grammar.cpp"
     break;
 
-  case 155: /* keyword: "exception keyword"  */
-#line 1729 "src/Slice/Grammar.y"
+  case 154: /* keyword: "exception keyword"  */
+#line 1720 "src/Slice/Grammar.y"
                 {}
-#line 3735 "src/Slice/Grammar.cpp"
+#line 3726 "src/Slice/Grammar.cpp"
     break;
 
-  case 156: /* keyword: "struct keyword"  */
-#line 1730 "src/Slice/Grammar.y"
+  case 155: /* keyword: "struct keyword"  */
+#line 1721 "src/Slice/Grammar.y"
              {}
-#line 3741 "src/Slice/Grammar.cpp"
+#line 3732 "src/Slice/Grammar.cpp"
     break;
 
-  case 157: /* keyword: "sequence keyword"  */
-#line 1731 "src/Slice/Grammar.y"
+  case 156: /* keyword: "sequence keyword"  */
+#line 1722 "src/Slice/Grammar.y"
                {}
-#line 3747 "src/Slice/Grammar.cpp"
+#line 3738 "src/Slice/Grammar.cpp"
     break;
 
-  case 158: /* keyword: "dictionary keyword"  */
-#line 1732 "src/Slice/Grammar.y"
+  case 157: /* keyword: "dictionary keyword"  */
+#line 1723 "src/Slice/Grammar.y"
                  {}
-#line 3753 "src/Slice/Grammar.cpp"
+#line 3744 "src/Slice/Grammar.cpp"
     break;
 
-  case 159: /* keyword: "enum keyword"  */
+  case 158: /* keyword: "enum keyword"  */
+#line 1724 "src/Slice/Grammar.y"
+           {}
+#line 3750 "src/Slice/Grammar.cpp"
+    break;
+
+  case 159: /* keyword: "out keyword"  */
+#line 1725 "src/Slice/Grammar.y"
+          {}
+#line 3756 "src/Slice/Grammar.cpp"
+    break;
+
+  case 160: /* keyword: "extends keyword"  */
+#line 1726 "src/Slice/Grammar.y"
+              {}
+#line 3762 "src/Slice/Grammar.cpp"
+    break;
+
+  case 161: /* keyword: "throws keyword"  */
+#line 1727 "src/Slice/Grammar.y"
+             {}
+#line 3768 "src/Slice/Grammar.cpp"
+    break;
+
+  case 162: /* keyword: "void keyword"  */
+#line 1728 "src/Slice/Grammar.y"
+           {}
+#line 3774 "src/Slice/Grammar.cpp"
+    break;
+
+  case 163: /* keyword: "bool keyword"  */
+#line 1729 "src/Slice/Grammar.y"
+           {}
+#line 3780 "src/Slice/Grammar.cpp"
+    break;
+
+  case 164: /* keyword: "byte keyword"  */
+#line 1730 "src/Slice/Grammar.y"
+           {}
+#line 3786 "src/Slice/Grammar.cpp"
+    break;
+
+  case 165: /* keyword: "short keyword"  */
+#line 1731 "src/Slice/Grammar.y"
+            {}
+#line 3792 "src/Slice/Grammar.cpp"
+    break;
+
+  case 166: /* keyword: "int keyword"  */
+#line 1732 "src/Slice/Grammar.y"
+          {}
+#line 3798 "src/Slice/Grammar.cpp"
+    break;
+
+  case 167: /* keyword: "long keyword"  */
 #line 1733 "src/Slice/Grammar.y"
            {}
-#line 3759 "src/Slice/Grammar.cpp"
+#line 3804 "src/Slice/Grammar.cpp"
     break;
 
-  case 160: /* keyword: "out keyword"  */
+  case 168: /* keyword: "float keyword"  */
 #line 1734 "src/Slice/Grammar.y"
-          {}
-#line 3765 "src/Slice/Grammar.cpp"
+            {}
+#line 3810 "src/Slice/Grammar.cpp"
     break;
 
-  case 161: /* keyword: "extends keyword"  */
+  case 169: /* keyword: "double keyword"  */
 #line 1735 "src/Slice/Grammar.y"
-              {}
-#line 3771 "src/Slice/Grammar.cpp"
+             {}
+#line 3816 "src/Slice/Grammar.cpp"
     break;
 
-  case 162: /* keyword: "throws keyword"  */
+  case 170: /* keyword: "string keyword"  */
 #line 1736 "src/Slice/Grammar.y"
              {}
-#line 3777 "src/Slice/Grammar.cpp"
+#line 3822 "src/Slice/Grammar.cpp"
     break;
 
-  case 163: /* keyword: "void keyword"  */
+  case 171: /* keyword: "Object keyword"  */
 #line 1737 "src/Slice/Grammar.y"
-           {}
-#line 3783 "src/Slice/Grammar.cpp"
+             {}
+#line 3828 "src/Slice/Grammar.cpp"
     break;
 
-  case 164: /* keyword: "bool keyword"  */
+  case 172: /* keyword: "const keyword"  */
 #line 1738 "src/Slice/Grammar.y"
-           {}
-#line 3789 "src/Slice/Grammar.cpp"
-    break;
-
-  case 165: /* keyword: "byte keyword"  */
-#line 1739 "src/Slice/Grammar.y"
-           {}
-#line 3795 "src/Slice/Grammar.cpp"
-    break;
-
-  case 166: /* keyword: "short keyword"  */
-#line 1740 "src/Slice/Grammar.y"
             {}
-#line 3801 "src/Slice/Grammar.cpp"
+#line 3834 "src/Slice/Grammar.cpp"
     break;
 
-  case 167: /* keyword: "int keyword"  */
-#line 1741 "src/Slice/Grammar.y"
-          {}
-#line 3807 "src/Slice/Grammar.cpp"
+  case 173: /* keyword: "false keyword"  */
+#line 1739 "src/Slice/Grammar.y"
+            {}
+#line 3840 "src/Slice/Grammar.cpp"
     break;
 
-  case 168: /* keyword: "long keyword"  */
-#line 1742 "src/Slice/Grammar.y"
+  case 174: /* keyword: "true keyword"  */
+#line 1740 "src/Slice/Grammar.y"
            {}
-#line 3813 "src/Slice/Grammar.cpp"
+#line 3846 "src/Slice/Grammar.cpp"
     break;
 
-  case 169: /* keyword: "float keyword"  */
+  case 175: /* keyword: "idempotent keyword"  */
+#line 1741 "src/Slice/Grammar.y"
+                 {}
+#line 3852 "src/Slice/Grammar.cpp"
+    break;
+
+  case 176: /* keyword: "optional keyword"  */
+#line 1742 "src/Slice/Grammar.y"
+               {}
+#line 3858 "src/Slice/Grammar.cpp"
+    break;
+
+  case 177: /* keyword: "Value keyword"  */
 #line 1743 "src/Slice/Grammar.y"
             {}
-#line 3819 "src/Slice/Grammar.cpp"
-    break;
-
-  case 170: /* keyword: "double keyword"  */
-#line 1744 "src/Slice/Grammar.y"
-             {}
-#line 3825 "src/Slice/Grammar.cpp"
-    break;
-
-  case 171: /* keyword: "string keyword"  */
-#line 1745 "src/Slice/Grammar.y"
-             {}
-#line 3831 "src/Slice/Grammar.cpp"
-    break;
-
-  case 172: /* keyword: "Object keyword"  */
-#line 1746 "src/Slice/Grammar.y"
-             {}
-#line 3837 "src/Slice/Grammar.cpp"
-    break;
-
-  case 173: /* keyword: "const keyword"  */
-#line 1747 "src/Slice/Grammar.y"
-            {}
-#line 3843 "src/Slice/Grammar.cpp"
-    break;
-
-  case 174: /* keyword: "false keyword"  */
-#line 1748 "src/Slice/Grammar.y"
-            {}
-#line 3849 "src/Slice/Grammar.cpp"
-    break;
-
-  case 175: /* keyword: "true keyword"  */
-#line 1749 "src/Slice/Grammar.y"
-           {}
-#line 3855 "src/Slice/Grammar.cpp"
-    break;
-
-  case 176: /* keyword: "idempotent keyword"  */
-#line 1750 "src/Slice/Grammar.y"
-                 {}
-#line 3861 "src/Slice/Grammar.cpp"
-    break;
-
-  case 177: /* keyword: "optional keyword"  */
-#line 1751 "src/Slice/Grammar.y"
-               {}
-#line 3867 "src/Slice/Grammar.cpp"
-    break;
-
-  case 178: /* keyword: "Value keyword"  */
-#line 1752 "src/Slice/Grammar.y"
-            {}
-#line 3873 "src/Slice/Grammar.cpp"
+#line 3864 "src/Slice/Grammar.cpp"
     break;
 
 
-#line 3877 "src/Slice/Grammar.cpp"
+#line 3868 "src/Slice/Grammar.cpp"
 
       default: break;
     }
@@ -4102,7 +4093,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 1755 "src/Slice/Grammar.y"
+#line 1746 "src/Slice/Grammar.y"
 
 
 // NOLINTEND
